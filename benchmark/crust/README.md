@@ -42,8 +42,9 @@ Median microseconds; lower is faster.
 | Reverse mode, 4 × 3 × 2 | 0.88 | 0.83 | 11.17 |
 | Reverse mode, 32 × 16 × 8 | 16.75 | 12.20 | 45.05 |
 
-- **Best exact lane:** ahead on all ten rows. Five of those results use
-  AVX-512, which the i5-14400 does not have.
+- **Best exact lane:** ahead on all ten rows. Eight of those results use
+  AVX-512, which the i5-14400 does not have; on four rows (the 32 and 64
+  products) only the AVX-512 lane is ahead.
 - **AVX2 only:** ahead in raw time on six rows. Relative to controls that ran
   on both machines (Boros's `native.c` and its Candle benchmark), ahead on all
   ten. For the checked 64 × 64 × 64 product, Crust takes 0.17 of the C
